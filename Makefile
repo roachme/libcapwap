@@ -19,8 +19,5 @@ CFLAGS=-I include/capwap -I src -Wall -fbounds-check -Wpedantic -Wextra
 $(LIBRARY): $(OBJS)
 	$(AR) $(ARFLAGS) $(BUILD_DIR)/$@ $^
 
-test:
-	@echo $(BUILD_DIR)
-
 clean:
-	rm -rf $(OBJS)
+	rm -rf $(OBJS) $(BUILD_DIR)
