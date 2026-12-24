@@ -2,7 +2,7 @@
 #define CAPWAP_CAPWAP_H
 
 #include "buf.h"
-#include "tlv.h"
+#include "../../src/tlv.h"
 #include "dtls.h"
 #include "echo.h"
 #include "data.h"
