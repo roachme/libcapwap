@@ -12,6 +12,7 @@ SRCS=$(wildcard src/*.c)
 OBJS=$(patsubst %.c, %.o, $(SRCS))
 LFLAGS=-lconfig
 CFLAGS=-I include/capwap -I src -Wall -fbounds-check -Wpedantic -Wextra
+override CFLAGS += -Iinclude -Iinclude/capwap
 
 %.o: %.c $(DEPS)
 	$(CC) -c -o $@ $< $(CFLAGS)
