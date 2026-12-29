@@ -2,6 +2,7 @@
 #define CAPWAP_CONFIG_STATUS_REQUEST_H
 
 #include "join_request.h"
+#include "tx_power.h"
 
 /* Radio Administrative State (Type 31) */
 typedef struct cw_radio_admin_state {
@@ -39,6 +40,12 @@ typedef struct cw_config_status_req {
         uint8_t  radio_id;
         uint32_t radio_type;
     } radios[CW_MAX_RADIOS];
+
+    /* Optional per-radio TX power (Types 1041, 1042) */
+    uint8_t                   tx_power_count;
+    cw_80211_tx_power_t       tx_powers[CW_MAX_RADIOS];
+    uint8_t                   tx_power_level_count;
+    cw_80211_tx_power_level_t tx_power_levels[CW_MAX_RADIOS];
 } cw_config_status_req_t;
 
 /* 2. Configuration Status Response (MsgType = 6) */

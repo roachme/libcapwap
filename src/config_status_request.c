@@ -71,6 +71,16 @@ int cw_config_status_req_put(cw_buf_t *buf, cw_config_status_req_t *req)
             return -1;
     }
 
+    for (uint8_t i = 0; i < req->tx_power_count; i++) {
+        if (cw_80211_tx_power_put(buf, &req->tx_powers[i]) < 0)
+            return -1;
+    }
+
+    for (uint8_t i = 0; i < req->tx_power_level_count; i++) {
+        if (cw_80211_tx_power_level_put(buf, &req->tx_power_levels[i]) < 0)
+            return -1;
+    }
+
     return 0;
 }
 
@@ -150,6 +160,24 @@ int cw_config_status_req_get(cw_buf_t *buf, cw_config_status_req_t *req,
             cw_buf_get8(buf, &req->radios[req->radio_count].radio_id);
             cw_buf_get32(buf, &req->radios[req->radio_count].radio_type);
             req->radio_count++;
+            break;
+
+        case CW_MSG_ELEM_IEEE80211_TX_POWER:
+            if (req->tx_power_count >= CW_MAX_RADIOS ||
+                cw_80211_tx_power_get(buf, &req->tx_powers[req->tx_power_count]) < 0) {
+                out = CAPWAP_DECODE_MALFORMED;
+                goto done;
+            }
+            req->tx_power_count++;
+            break;
+
+        case CW_MSG_ELEM_IEEE80211_TX_POWER_LEVEL:
+            if (req->tx_power_level_count >= CW_MAX_RADIOS ||
+                cw_80211_tx_power_level_get(buf, &req->tx_power_levels[req->tx_power_level_count]) < 0) {
+                out = CAPWAP_DECODE_MALFORMED;
+                goto done;
+            }
+            req->tx_power_level_count++;
             break;
 
         default:
