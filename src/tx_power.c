@@ -1,13 +1,15 @@
 #include <string.h>
 
-#include "tx_power.h"
-#include "buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/buf.h"
+#include "../include/capwap/capwap.h"
+#include "../include/capwap/tx_power.h"
 
 /* TX Power (1041): Radio ID (1 octet) + Current TX Power (2 octets). */
 int cw_80211_tx_power_put(cw_buf_t *buf, const cw_80211_tx_power_t *tp)
 {
+    /* TODO: there should be 1 byte reserved. Do i need to take it into account
+     * when set values?  */
     uint8_t tmp[3];
     cw_buf_t sub;
 
