@@ -9,10 +9,12 @@ static bool          _debug = false;
 void cw_log_init(const char *program)
 {
     _program = program;
-    /* Debug logging is enabled with a non-empty CW_DEBUG env var (matching the
-     * existing getenv-based knobs such as CW_AC_IP), so it's off by default. */
-    const char *dbg = getenv("CW_DEBUG");
-    _debug = dbg && *dbg != '\0';
+}
+
+/* Debug logging is off until the program enables it from its configuration. */
+void cw_log_set_debug(bool on)
+{
+    _debug = on;
 }
 
 /* True when CW_LOG_D output is enabled. */
@@ -100,7 +102,7 @@ int cw_log_info(const char *fmt, ...)
     return EXIT_SUCCESS;
 }
 
-/* Debug logging is gated on CW_DEBUG (see cw_log_init). */
+/* Debug logging is gated on the debug option (see cw_log_set_debug). */
 int cw_log_debug(const char *fmt, ...)
 {
     if (!_debug)

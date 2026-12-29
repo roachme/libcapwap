@@ -18,6 +18,7 @@
 
 
 void cw_log_init(const char *program);
+void cw_log_set_debug(bool on);
 bool cw_debug_enabled(void); /* true when CW_LOG_D output is enabled */
 int cw_log_emerg(const char *fmt, ...);
 int cw_log_alert(const char *fmt, ...);
