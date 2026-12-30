@@ -3,6 +3,7 @@
 
 #include "buf.h"
 #include "../../src/tlv.h"
+#include "log.h"
 #include "dtls.h"
 #include "echo.h"
 #include "data.h"
