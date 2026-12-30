@@ -1,9 +1,7 @@
 #include <string.h>
 
-#include "buf.h"
-#include "packet.h"
-#include "capwap.h"
-#include "discovery_response.h"
+#include "../include/capwap/capwap.h"
+#include "../include/capwap/discovery_response.h"
 
 static int ac_name_put(cw_buf_t *buf, char *name)
 {
