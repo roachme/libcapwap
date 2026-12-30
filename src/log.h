@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 
-#define CW_LOG_INIT(__PROGRAM__) cw_log_init(__PROGRAM__)
+#define CW_LOG_INIT(__PROGRAM__, debug) cw_log_init(__PROGRAM__, debug)
 
 #define CW_LOG_EM(fmt, ...) cw_log_emerg(fmt, ##__VA_ARGS__)
 #define CW_LOG_A(fmt, ...) cw_log_alert(fmt, ##__VA_ARGS__)
@@ -17,7 +17,7 @@
 #define CW_LOG_P(fmt, ...) cw_log_prompt(fmt, ##__VA_ARGS__)
 
 
-void cw_log_init(const char *program);
+void cw_log_init(const char *program, bool debug);
 void cw_log_set_debug(bool on);
 bool cw_debug_enabled(void); /* true when CW_LOG_D output is enabled */
 int cw_log_emerg(const char *fmt, ...);

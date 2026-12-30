@@ -6,9 +6,10 @@
 static const char *_program = NULL;
 static bool          _debug = false;
 
-void cw_log_init(const char *program)
+void cw_log_init(const char *program, bool debug)
 {
     _program = program;
+    _debug = debug;
 }
 
 /* Debug logging is off until the program enables it from its configuration. */
