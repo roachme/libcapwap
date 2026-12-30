@@ -25,10 +25,23 @@
 #include "clear_config.h"
 #include "station_config.h"
 
-
 #define CW_PACKET_SIZE          1400 /* Average capwap packet size */
 #define CW_CTRL_UDP_PORT        5246 /* CAPWAP Control Plane Port */
 #define CW_DATA_UDP_PORT        5247 /* CAPWAP Data Plane Port */
+
+#define CW_HRD_INIT(rid) {      \
+    .preamble = 0,              \
+    .hlen     = 2,              \
+    .rid      = (rid),          \
+    .wbid     = 1,              \
+}
+
+#define CW_CTRL_INIT(msg_type, seq_num) {   \
+    .msg_type     = (msg_type),             \
+    .seq_num      = (seq_num),              \
+    .msg_elem_len = 0,                      \
+    .flags        = 0,                      \
+}
 
 /* CAPWAP Protocol Timers (RFC 5415, Section 4.7) */
 typedef enum cw_timers {
