@@ -122,17 +122,24 @@ int cw_discovery_request_put(cw_buf_t *buf, cw_discovery_req_t *req)
     return 0;
 }
 
+/*
+ * @brief Parse discovery request
+ *
+ * @param[in,out] buf - buffer containing raw data
+ * @param[in, out] req - discovery request struct
+ * @param[out] dr - decode result (NULL, to ignore it)
+ */
 int cw_discovery_request_get(cw_buf_t *buf, cw_discovery_req_t *req,
                              capwap_decode_result_t *dr)
 {
+    /* Decoder outcome; caller may pass NULL to ignore. Defaults to MALFORMED so
+     * a well-formed request must explicitly succeed. */
+    capwap_decode_result_t out = CAPWAP_DECODE_MALFORMED;
+
     if (!buf || !req)
         return -1;
 
     memset(req, 0, sizeof(*req));
-
-    /* Decoder outcome; caller may pass NULL to ignore. Defaults to MALFORMED so
-     * a well-formed request must explicitly succeed. */
-    capwap_decode_result_t out = CAPWAP_DECODE_MALFORMED;
 
     while (cw_buf_remaining(buf) > 0) {
         uint16_t type, len;

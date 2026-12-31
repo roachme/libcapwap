@@ -40,8 +40,12 @@ enum {
 #define CW_AC_RMAC_SUPPORTED                1
 #define CW_AC_DTLS_CLEAR_DATA_ENABLED       0x04
 
-/* Result Code Values (RFC 5415 Section 4.6.35) */
-enum {
+/* Result Code (Type 33) (RFC 5415 Section 4.6.35) */
+/* @roachme: Result Code (Type 33) tells the peer whether a request succeeded
+ *           or failed (and overall category), whereas Returned Message Element
+ *           (Type 34) echos back which exactly TLV inside that request caused
+ *           the failure.  */
+typedef enum cw_result_code {
     CW_RESULT_SUCCESS                           = 0,
     CW_RESULT_FAILURE_AC_LIST_MUST_BE_PRESENT   = 1,
     CW_RESULT_SUCCESS_NAT_DETECTED              = 2,
@@ -65,7 +69,7 @@ enum {
     CW_RESULT_FAILURE_MISSING_MANDATORY_ELEM    = 20,
     CW_RESULT_FAILURE_UNRECOGNIZED_ELEM         = 21,
     CW_RESULT_DATA_TRANSFER_ERR_NO_INFO         = 22,
-};
+} cw_result_code_t;
 
 /* ECN Support Values (RFC 5415 Section 4.6.52) */
 enum {
