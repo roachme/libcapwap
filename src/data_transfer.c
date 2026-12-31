@@ -1,9 +1,7 @@
 #include <string.h>
 
-#include "data_transfer.h"
-#include "buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/capwap.h"
 
 /* Pack Data Transfer Request (MsgType = 21, WTP -> AC). */
 int cw_data_transfer_req_put(cw_buf_t *buf, cw_data_transfer_req_t *req)
