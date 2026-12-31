@@ -92,38 +92,49 @@ typedef enum capwap_state {
     CW_STATE_DEAD, /* (AC only): end AC's per-WTP thread.  */
 } capwap_state_t;
 
-/* CAPAWP Control Message (RFC 5415, Section 4.5.1.1) */
+/* CAPWAP Control Messages (RFC 5415, Section 4.5.1.1 & RFC 5416, Section 5) */
 typedef enum capwap_ctrl_msg {
-    CW_CTRL_MSG_DISCOVERY_REQ                   =  1,
-    CW_CTRL_MSG_DISCOVERY_RES                   =  2,
-    CW_CTRL_MSG_JOIN_REQ                        =  3,
-    CW_CTRL_MSG_JOIN_RES                        =  4,
-    CW_CTRL_MSG_CONFIGURATION_STATUS_REQ        =  5,
-    CW_CTRL_MSG_CONFIGURATION_STATUS_RES        =  6,
-    CW_CTRL_MSG_CONFIGURATION_UPDATE_REQ        =  7,
-    CW_CTRL_MSG_CONFIGURATION_UPDATE_RES        =  8,
-    CW_CTRL_MSG_WTP_EVENT_REQ                   =  9,
-    CW_CTRL_MSG_WTP_EVENT_RES                   = 10,
-    CW_CTRL_MSG_CHANGE_STATE_EVENT_REQ          = 11,
-    CW_CTRL_MSG_CHANGE_STATE_EVENT_RES          = 12,
-    CW_CTRL_MSG_ECHO_REQ                        = 13,
-    CW_CTRL_MSG_ECHO_RES                        = 14,
-    CW_CTRL_MSG_IMAGE_DATA_REQ                  = 15,
-    CW_CTRL_MSG_IMAGE_DATA_RES                  = 16,
-    CW_CTRL_MSG_RESET_REQ                       = 17,
-    CW_CTRL_MSG_RESET_RES                       = 18,
-    CW_CTRL_MSG_PRIMARY_DISCOVERY_REQ           = 19,
-    CW_CTRL_MSG_PRIMARY_DISCOVERY_RES           = 20,
-    CW_CTRL_MSG_DATA_TRANSFER_REQ               = 21,
-    CW_CTRL_MSG_DATA_TRANSFER_RES               = 22,
-    CW_CTRL_MSG_CLEAR_CONFIGURATION_REQ         = 23,
-    CW_CTRL_MSG_CLEAR_CONFIGURATION_RES         = 24,
-    CW_CTRL_MSG_STATION_CONFIGURATION_REQ       = 25,
-    CW_CTRL_MSG_STATION_CONFIGURATION_RES       = 26,
+    /* Discovery & Join Phase (RFC 5415, Sections 5 & 6) */
+    CW_CTRL_MSG_DISCOVERY_REQ                   =  1, /* WTP -> AC: Broadcast/unicast search for available ACs */
+    CW_CTRL_MSG_DISCOVERY_RES                   =  2, /* AC -> WTP: Advertises AC capabilities, load, and control IP */
+    CW_CTRL_MSG_JOIN_REQ                        =  3, /* WTP -> AC: Requests to join AC over DTLS with WTP board/radio info */
+    CW_CTRL_MSG_JOIN_RES                        =  4, /* AC -> WTP: Accepts/rejects join and provides AC descriptor/settings */
 
-    /* RFC 5416: IEEE 802.11 Binding Control Messages (IANA Enterprise 13277) */
-    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_REQ       = 3398912, /* (13277 << 8) | 0 */
-    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_RES       = 3398913, /* (13277 << 8) | 1 */
+    /* Configuration Phase (RFC 5415, Sections 7 & 8.1) */
+    CW_CTRL_MSG_CONFIGURATION_STATUS_REQ        =  5, /* WTP -> AC: Reports current WTP and radio operational configuration */
+    CW_CTRL_MSG_CONFIGURATION_STATUS_RES        =  6, /* AC -> WTP: Pushes initial running config (timers, radios, policies) */
+    CW_CTRL_MSG_CONFIGURATION_UPDATE_REQ        =  7, /* AC -> WTP: Modifies WTP or radio configuration dynamically during Run */
+    CW_CTRL_MSG_CONFIGURATION_UPDATE_RES        =  8, /* WTP -> AC: Confirms dynamic configuration changes and result code */
+
+    /* Runtime Events & Keep-Alive (RFC 5415, Sections 8.2–8.4) */
+    CW_CTRL_MSG_WTP_EVENT_REQ                   =  9, /* WTP -> AC: Sends async events (Delete Station, stats, alarms) */
+    CW_CTRL_MSG_WTP_EVENT_RES                   = 10, /* AC -> WTP: Acknowledges receipt of WTP Event Request */
+    CW_CTRL_MSG_CHANGE_STATE_EVENT_REQ          = 11, /* WTP -> AC: Reports radio/WTP operational state transition (e.g. Run) */
+    CW_CTRL_MSG_CHANGE_STATE_EVENT_RES          = 12, /* AC -> WTP: Acknowledges state transition event */
+    CW_CTRL_MSG_ECHO_REQ                        = 13, /* WTP -> AC: Periodic control-channel heartbeat/keep-alive */
+    CW_CTRL_MSG_ECHO_RES                        = 14, /* AC -> WTP: Heartbeat response confirming AC liveness */
+
+    /* Firmware Management & Reset (RFC 5415, Sections 8.5 & 8.6) */
+    CW_CTRL_MSG_IMAGE_DATA_REQ                  = 15, /* Bidirectional: Transfers firmware image chunks or initiates download */
+    CW_CTRL_MSG_IMAGE_DATA_RES                  = 16, /* Bidirectional: Acknowledges firmware image chunk or initiation */
+    CW_CTRL_MSG_RESET_REQ                       = 17, /* AC -> WTP: Commands WTP to reboot and optionally load new image */
+    CW_CTRL_MSG_RESET_RES                       = 18, /* WTP -> AC: Confirms receipt of reset command before rebooting */
+
+    /* Failover, Data Transfer & Factory Reset (RFC 5415, Sections 8.7–8.9) */
+    CW_CTRL_MSG_PRIMARY_DISCOVERY_REQ           = 19, /* WTP -> AC: Probes primary AC while connected to a backup AC */
+    CW_CTRL_MSG_PRIMARY_DISCOVERY_RES           = 20, /* AC -> WTP: Confirms primary AC availability for failback */
+    CW_CTRL_MSG_DATA_TRANSFER_REQ               = 21, /* Bidirectional: Transfers crash dumps or diagnostic files */
+    CW_CTRL_MSG_DATA_TRANSFER_RES               = 22, /* Bidirectional: Acknowledges diagnostic data transfer */
+    CW_CTRL_MSG_CLEAR_CONFIGURATION_REQ         = 23, /* AC -> WTP: Resets WTP configuration back to factory defaults */
+    CW_CTRL_MSG_CLEAR_CONFIGURATION_RES         = 24, /* WTP -> AC: Confirms factory configuration reset */
+
+    /* Client Session Management (RFC 5415, Section 8.10) */
+    CW_CTRL_MSG_STATION_CONFIGURATION_REQ       = 25, /* AC -> WTP: Adds or deletes a wireless client (STA) on the WTP */
+    CW_CTRL_MSG_STATION_CONFIGURATION_RES       = 26, /* WTP -> AC: Confirms station addition or removal */
+
+    /* IEEE 802.11 Binding Messages (RFC 5416, Section 5; IANA Enterprise 13277) */
+    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_REQ       = 3398912, /* (13277 << 8) | 0 | AC -> WTP: Adds, updates, or deletes an 802.11 WLAN/SSID */
+    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_RES       = 3398913, /* (13277 << 8) | 1 | WTP -> AC: Confirms WLAN change and returns assigned BSSID */
 } capwap_ctrl_msg_t;
 
 /* CAPWAP Protocol Message Elements (RFC 5415, Section 4.6) */
