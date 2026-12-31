@@ -120,6 +120,10 @@ typedef enum capwap_ctrl_msg {
     CW_CTRL_MSG_CLEAR_CONFIGURATION_RES         = 24,
     CW_CTRL_MSG_STATION_CONFIGURATION_REQ       = 25,
     CW_CTRL_MSG_STATION_CONFIGURATION_RES       = 26,
+
+    /* RFC 5416: IEEE 802.11 Binding Control Messages (IANA Enterprise 13277) */
+    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_REQ       = 3398912, /* (13277 << 8) | 0 */
+    CW_CTRL_MSG_IEEE80211_WLAN_CONFIG_RES       = 3398913, /* (13277 << 8) | 1 */
 } capwap_ctrl_msg_t;
 
 /* CAPWAP Protocol Message Elements (RFC 5415, Section 4.6) */
