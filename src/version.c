@@ -1,4 +1,4 @@
-#include "version.h"
+#include "../include/capwap/version.h"
 
 const char *cw_version_string(void)
 {
