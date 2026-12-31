@@ -7,9 +7,9 @@
  *       data port. */
 
 #include <stdint.h>
-#include "buf.h"
+#include "../include/capwap/buf.h"
 #include "tlv.h"
-#include "packet.h"
+#include "../include/capwap/packet.h"
 
 #define CW_HDR_FLAG_K           (1U << 0) /* 0x01: Keep-Alive flag */
 #define CW_MSG_ELEM_SESSION_ID  35

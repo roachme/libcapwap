@@ -1,9 +1,9 @@
 #include <string.h>
 
-#include "change_state.h"
-#include "buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/change_state.h"
+#include "../include/capwap/buf.h"
+#include "../include/capwap/capwap.h"
 
 static int radio_oper_state_put(cw_buf_t *buf, cw_radio_oper_state_t *st)
 {

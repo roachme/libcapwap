@@ -1,10 +1,5 @@
-#include "buf.h"
 #include "tlv.h"
-#include "packet.h"
-#include "capwap.h"
-#include "discovery_request.h"
-#include "discovery_response.h"
-#include "join_request.h"
+#include "../include/capwap/capwap.h"
 
 static int radio_info_put(cw_buf_t *buf, cw_80211_radio_info_t *radio)
 {

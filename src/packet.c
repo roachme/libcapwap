@@ -1,5 +1,5 @@
 #include <stdbool.h>
-#include "packet.h"
+#include "../include/capwap/packet.h"
 
 int cw_preamble_put(cw_hdr_t *hdr, bool use_dtls)
 {

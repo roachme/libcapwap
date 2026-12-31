@@ -1,8 +1,7 @@
-#include "buf.h"
 #include "tlv.h"
-#include "packet.h"
-#include "config_status_request.h"
-#include "capwap.h"
+#include "../include/capwap/buf.h"
+#include "../include/capwap/config_status_request.h"
+#include "../include/capwap/capwap.h"
 
 static int radio_admin_state_put(cw_buf_t *buf, const cw_radio_admin_state_t *st)
 {

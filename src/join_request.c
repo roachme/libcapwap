@@ -1,8 +1,8 @@
-#include "buf.h"
+#include "../include/capwap/buf.h"
 #include "tlv.h"
-#include "capwap.h"
-#include "join_request.h"
-#include "discovery_request.h"
+#include "../include/capwap/capwap.h"
+#include "../include/capwap/join_request.h"
+#include "../include/capwap/discovery_request.h"
 
 static int board_data_put(cw_buf_t *buf, cw_wtp_board_data_t *bd)
 {

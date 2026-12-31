@@ -1,6 +1,6 @@
 #include "tlv.h"
-#include "msgelem.h"
-#include "capwap.h"
+#include "../include/capwap/msgelem.h"
+#include "../include/capwap/capwap.h"
 
 int cw_wtp_descriptor_get(cw_buf_t *sub, cw_wtp_descriptor_t *desc)
 {

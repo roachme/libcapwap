@@ -1,8 +1,8 @@
 /* NOTE: Aside from keepalive signal used for NAT/Firewall. Echo request and
  * responses are used to tell AC that WTP is still connected. */
 
-#include "echo.h"
-#include "buf.h"
+#include "../include/capwap/echo.h"
+#include "../include/capwap/buf.h"
 
 /* Echo Request (MsgType = 13): No mandatory message elements per RFC 5415 Sec 8.7 */
 int cw_echo_req_put(cw_buf_t *buf)

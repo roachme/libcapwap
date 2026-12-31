@@ -5,7 +5,7 @@
 #include <arpa/inet.h>
 
 #include "tlv.h"
-#include "buf.h"
+#include "../include/capwap/buf.h"
 
 int cw_tlv_put8(cw_buf_t *buf, uint16_t type, uint8_t val)
 {

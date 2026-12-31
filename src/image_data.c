@@ -1,9 +1,9 @@
 #include <string.h>
 
-#include "image_data.h"
-#include "buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/image_data.h"
+#include "../include/capwap/buf.h"
+#include "../include/capwap/capwap.h"
 
 /* Pack Image Data Request (MsgType = 15, WTP -> AC). */
 int cw_image_data_req_put(cw_buf_t *buf, cw_image_data_req_t *req)

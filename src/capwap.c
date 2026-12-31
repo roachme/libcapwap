@@ -1,4 +1,4 @@
-#include "capwap.h"
+#include "../include/capwap/capwap.h"
 
 const char *capwap_state_names[] = {
     [CW_STATE_IDLE] = "CW_STATE_IDLE",
@@ -8,6 +8,3 @@ const char *capwap_state_names[] = {
     [CW_STATE_CONFIGURE] = "CW_STATE_CONFIGURE",
     [CW_STATE_RUN] = "CW_STATE_RUN",
 };
-
-
-

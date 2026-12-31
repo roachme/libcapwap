@@ -1,9 +1,9 @@
 #include <string.h>
 
-#include "station_config.h"
-#include "buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/station_config.h"
+#include "../include/capwap/buf.h"
+#include "../include/capwap/capwap.h"
 
 static int station_put(cw_buf_t *buf, const cw_station_entry_t *st)
 {

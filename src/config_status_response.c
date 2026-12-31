@@ -1,6 +1,6 @@
 #include <string.h>
 
-#include "capwap.h"
+#include "../include/capwap/capwap.h"
 
 static int capwap_timers_put(cw_buf_t *buf, uint8_t discovery_interval, uint8_t echo_interval)
 {

@@ -1,9 +1,9 @@
 #include <string.h>
 
-#include "reset.h"
-#include "buf.h"
+#include "../include/capwap/reset.h"
+#include "../include/capwap/buf.h"
 #include "tlv.h"
-#include "capwap.h"
+#include "../include/capwap/capwap.h"
 
 static int radio_admin_state_put(cw_buf_t *buf, const cw_radio_admin_state_t *st)
 {
