@@ -33,6 +33,23 @@ typedef struct cw_ctrl_hdr {
     uint8_t  flags;         /* Control Flags (must be 0 per RFC 5415) */
 } cw_ctrl_hdr_t;
 
+/* TODO: add structs */
+typedef struct cw_cw_dtls_hdr {
+    int a;
+} cw_cw_dtls_hdr_t;
+
+/* TODO: add structs */
+typedef struct cw_dtls_hdr {
+    int b;
+} cw_dtls_hdr_t;
+
+typedef struct cw_pkt {
+    cw_cw_dtls_hdr_t cw_cw_dhl_hdr;
+    cw_dtls_hdr_t cw_dhl_hdr;
+    cw_hdr_t cw_hdr;
+    cw_ctrl_hdr_t ctrl_hdr;
+} cw_pkt_t;
+
 int cw_preamble_put(cw_hdr_t *hdr, bool use_dtls);
 int cw_hdr_put(cw_buf_t *buf, cw_hdr_t *hdr);
 int cw_hdr_get(cw_buf_t *buf, cw_hdr_t *hdr);
