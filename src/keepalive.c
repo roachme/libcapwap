@@ -31,8 +31,11 @@ int cw_data_keepalive_put(cw_buf_t *buf, uint8_t session_id[CW_SESSION_ID_LEN])
     if (cw_hdr_put(buf, &hdr) < 0)
         return -1;
 
-    /* 2. 16-bit Message Element Length: 2B (this field) + 4B (TLV hdr) + 16B (Session ID) = 22 */
-    uint16_t msg_elem_len = (uint16_t)(2 + 4 + CW_SESSION_ID_LEN);
+    /* 2. 16-bit Message Element Length. RFC 5415 +4.4.1 defines it as "the
+     * number of bytes following the CAPWAP Header", i.e. only the message
+     * element(s). One Session ID TLV = 4B (type+len) + 16B (data) = 20B.
+     * The 2B length field itself is NOT counted. */
+    uint16_t msg_elem_len = (uint16_t)(4 + CW_SESSION_ID_LEN);
     if (cw_buf_put16(buf, msg_elem_len) < 0)
         return -1;
 
