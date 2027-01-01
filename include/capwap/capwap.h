@@ -30,14 +30,16 @@
 #define CW_DATA_UDP_PORT        5247 /* CAPWAP Data Plane Port */
 
 /* @roachme: compound literal by C99.  */
-#define CW_HDR_INIT(_rid, _wbid) (cw_hdr_t) { \
-    .preamble = 0,                    \
-    .hlen     = 2,                    \
-    .rid      = (_rid),               \
-    .wbid     = (_wbid),              \
-    .flags      = 0, /* K=0 */        \
-    .frag_id    = 0,                  \
-    .frag_offset= 0,                  \
+/* TODO: _flags: should be able to set multiple flags (T, K) via this API.  */
+/* TODO: why hlen is 2 ?.. */
+#define CW_HDR_INIT(_rid, _wbid, _flags) (cw_hdr_t) { \
+    .preamble    = 0,                  \
+    .hlen        = 2,                  \
+    .rid         = (_rid),             \
+    .wbid        = (_wbid),            \
+    .flags       = (_flags),           \
+    .frag_id     = 0,                  \
+    .frag_offset = 0,                  \
 }
 
 #define CW_CTRL_INIT(_msg_type, _seq_num) (cw_ctrl_hdr_t){   \
@@ -46,6 +48,14 @@
     .msg_elem_len = 0,                      \
     .flags        = 0,                      \
 }
+
+/* @brief List of 5 bit WBID in CAPWAP Header */
+typedef enum cw_wbid_type {
+    CW_WBID_RESERVED1   = 0,
+    CW_WBID_DOT11       = 1,
+    CW_WBID_RESERVED2   = 2,
+    CW_WBID_RFID        = 3,
+} cw_wbid_type_t;
 
 /* CAPWAP Protocol Timers (RFC 5415, Section 4.7) */
 typedef enum cw_timers {

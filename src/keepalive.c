@@ -7,35 +7,24 @@
  *       data port. */
 
 #include <stdint.h>
-#include "../include/capwap/buf.h"
-#include "tlv.h"
-#include "../include/capwap/packet.h"
+#include "../include/capwap/capwap.h"
 
-#define CW_HDR_FLAG_K           (1U << 0) /* 0x01: Keep-Alive flag */
 #define CW_MSG_ELEM_SESSION_ID  35
 #define CW_SESSION_ID_LEN       16
 
 int cw_data_keepalive_put(cw_buf_t *buf, uint8_t session_id[CW_SESSION_ID_LEN])
 {
-    if (!buf || !session_id)
-        return -1;
-
-    /* 1. 8-byte CAPWAP Transport Header with K=1 */
-    cw_hdr_t hdr = {
-        .preamble = 0,
-        .hlen     = 2,
-        .rid      = 0,
-        .wbid     = 1,             /* IEEE 802.11 */
-        .flags    = CW_HDR_FLAG_K, /* Set K bit */
-    };
-    if (cw_hdr_put(buf, &hdr) < 0)
-        return -1;
-
+    cw_hdr_t hdr = CW_HDR_INIT(0, CW_WBID_DOT11, CW_HDR_FLAG_K);
     /* 2. 16-bit Message Element Length. RFC 5415 +4.4.1 defines it as "the
      * number of bytes following the CAPWAP Header", i.e. only the message
      * element(s). One Session ID TLV = 4B (type+len) + 16B (data) = 20B.
      * The 2B length field itself is NOT counted. */
     uint16_t msg_elem_len = (uint16_t)(4 + CW_SESSION_ID_LEN);
+
+    if (!buf || !session_id)
+        return -1;
+    if (cw_hdr_put(buf, &hdr) < 0)
+        return -1;
     if (cw_buf_put16(buf, msg_elem_len) < 0)
         return -1;
 
