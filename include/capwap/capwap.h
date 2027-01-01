@@ -29,16 +29,20 @@
 #define CW_CTRL_UDP_PORT        5246 /* CAPWAP Control Plane Port */
 #define CW_DATA_UDP_PORT        5247 /* CAPWAP Data Plane Port */
 
-#define CW_HRD_INIT(rid) {      \
-    .preamble = 0,              \
-    .hlen     = 2,              \
-    .rid      = (rid),          \
-    .wbid     = 1,              \
+/* @roachme: compound literal by C99.  */
+#define CW_HDR_INIT(_rid, _wbid) (cw_hdr_t) { \
+    .preamble = 0,                    \
+    .hlen     = 2,                    \
+    .rid      = (_rid),               \
+    .wbid     = (_wbid),              \
+    .flags      = 0, /* K=0 */        \
+    .frag_id    = 0,                  \
+    .frag_offset= 0,                  \
 }
 
-#define CW_CTRL_INIT(msg_type, seq_num) {   \
-    .msg_type     = (msg_type),             \
-    .seq_num      = (seq_num),              \
+#define CW_CTRL_INIT(_msg_type, _seq_num) (cw_ctrl_hdr_t){   \
+    .msg_type     = (_msg_type),            \
+    .seq_num      = (_seq_num),             \
     .msg_elem_len = 0,                      \
     .flags        = 0,                      \
 }
