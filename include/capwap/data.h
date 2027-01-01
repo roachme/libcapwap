@@ -11,7 +11,6 @@
 #define CW_HDR_FLAG_F       (1U << 4) /* Fragment: this packet is a fragment   */
 #define CW_HDR_FLAG_L       (1U << 3) /* Last fragment of a fragmented exchange */
 
-int cw_data_keepalive_put(cw_buf_t *buf, uint8_t session_id[16]);
 int cw_data_frame_put(cw_buf_t *buf, uint8_t radio_id, bool is_80211,
                       uint8_t *frame, size_t frame_len);
 

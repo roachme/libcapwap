@@ -1,6 +1,5 @@
-#include "data.h"
-#include "capwap.h"
 #include "tlv.h"
+#include "../include/capwap/capwap.h"
 
 #define CW_MSG_ELEM_SESSION_ID  35
 #define CW_SESSION_ID_LEN       16
