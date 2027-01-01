@@ -124,3 +124,23 @@ int cw_change_state_event_resp_get(cw_buf_t *buf, cw_change_state_event_resp_t *
 
     return has_result_code ? 0 : -1;
 }
+
+int cw_returned_msg_elem_put(cw_buf_t *buf, cw_returned_msg_elem_t *rme)
+{
+    uint8_t tmp[CW_RETURNED_MSG_ELEM_LEN_MAX + 2];
+    cw_buf_t sub;
+
+    if (!buf || !rme)
+        return -1;
+    if (rme->length == 0 || rme->length > CW_RETURNED_MSG_ELEM_LEN_MAX)
+        return -1;
+
+    cw_buf_init(&sub, tmp, sizeof(tmp));
+    if (cw_buf_put8(&sub, rme->reason) < 0)
+        return -1;
+    if (cw_buf_put8(&sub, rme->length) < 0)
+        return -1;
+    if (cw_buf_put_bytes(&sub, rme->data, rme->length) < 0)
+        return -1;
+    return cw_tlv_put_bytes(buf, CW_MSG_ELEM_RETURNED_MSG_ELEM, sub.offset, sub.data);
+}

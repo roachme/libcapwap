@@ -44,6 +44,25 @@ typedef struct cw_change_state_event_resp {
     uint32_t              result_code;                  /* Type 33 (0 = Success) */
 } cw_change_state_event_resp_t;
 
+#define CW_RETURNED_MSG_ELEM_LEN_MAX                255
+
+typedef enum cw_returned_msg_elem_reason {
+    CW_RETURNED_REASON_RESERVED                     = 0,
+    CW_RETURNED_REASON_UNKNOWN_MSG_ELEM             = 1,
+    CW_RETURNED_REASON_UNSUPPORTED_MSG_ELEM         = 2,
+    CW_RETURNED_REASON_UNKNOWN_MSG_ELEM_VALUE       = 3,
+    CW_RETURNED_REASON_UNSUPPORTED_MSG_ELEM_VALUE   = 2,
+} cw_returned_msg_elem_reason_t;
+
+typedef struct cw_returned_msg_elem {
+    uint8_t reason;
+    uint8_t length;
+    uint8_t data[CW_RETURNED_MSG_ELEM_LEN_MAX];
+} cw_returned_msg_elem_t;
+
+int cw_returned_msg_elem_put(cw_buf_t *buf, cw_returned_msg_elem_t *rme);
+int cw_returned_msg_elem_get(cw_buf_t *buf, cw_returned_msg_elem_t *rme);
+
 int cw_change_state_event_req_put(cw_buf_t *buf, cw_change_state_event_req_t *req);
 int cw_change_state_event_req_get(cw_buf_t *buf, cw_change_state_event_req_t *req);
 int cw_change_state_event_resp_put(cw_buf_t *buf, cw_change_state_event_resp_t *resp);
