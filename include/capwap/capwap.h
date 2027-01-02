@@ -29,17 +29,6 @@
 #define CW_CTRL_UDP_PORT        5246 /* CAPWAP Control Plane Port */
 #define CW_DATA_UDP_PORT        5247 /* CAPWAP Data Plane Port */
 
-
-/* TODO: move it to packet.c module */
-/*
-#define CW_PKT_INIT() (cw_pkt_t) {  \
-    .cw_cw_dhl_hdr = {},            \
-    .cw_dhl_hdr = {},               \
-    .cw_hdr = {},                   \
-    .ctrl_hdr = {}                  \
-}
-*/
-
 /* @roachme: compound literal by C99.  */
 /* TODO: _flags: should be able to set multiple flags (T, K) via this API.  */
 /* TODO: why hlen is 2 ?.. */

@@ -14,6 +14,14 @@
 #define CW_CTRL_LEN_OFFSET      5   /* 4B msg_type + 1B seq_num */
 #define CW_CTRL_HDR_TRAIL_LEN   3   /* RFC 5415 Sec 4.5: bytes following Message Type */
 
+/* TODO: add default values for sub structs */
+#define CW_PKT_INIT() (cw_pkt_t) {  \
+    .cw_cw_dtls_hdr = {},           \
+    .cw_dtls_hdr = {},              \
+    .cw_hdr = {},                   \
+    .ctrl_hdr = {},                 \
+}
+
 /* 1. CAPWAP Transport Header (8 bytes, RFC 5415 Section 4.3) */
 typedef struct cw_hdr {
     uint8_t  preamble;      /* Version (4 bits = 0) | Type (4 bits = 0 for plain CAPWAP) */
@@ -44,8 +52,8 @@ typedef struct cw_dtls_hdr {
 } cw_dtls_hdr_t;
 
 typedef struct cw_pkt {
-    cw_cw_dtls_hdr_t cw_cw_dhl_hdr;
-    cw_dtls_hdr_t cw_dhl_hdr;
+    cw_cw_dtls_hdr_t cw_cw_dtls_hdr;
+    cw_dtls_hdr_t cw_dtls_hdr;
     cw_hdr_t cw_hdr;
     cw_ctrl_hdr_t ctrl_hdr;
 } cw_pkt_t;
